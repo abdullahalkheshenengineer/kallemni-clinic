@@ -41,16 +41,31 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Kallemni Clinic Custom Colors */
-  --color-teal: oklch(0.38 0.06 180);
-  --color-teal-light: oklch(0.45 0.06 180);
-  --color-teal-dark: oklch(0.30 0.06 180);
-  --color-terracotta: oklch(0.60 0.12 50);
-  --color-terracotta-light: oklch(0.70 0.10 50);
-  --color-sand: oklch(0.94 0.02 80);
-  --color-ivory: oklch(0.98 0.01 90);
-  --color-sage: oklch(0.75 0.04 160);
-  --color-sage-light: oklch(0.90 0.02 160);
+  /*
+   * Kallemni Clinic — Cohesive Color System
+   * Derived from Instagram branding: sky blue + amber/gold + rose
+   * Designed for smooth section-to-section flow
+   */
+
+  /* Primary blue family — from Instagram posts */
+  --color-sky: oklch(0.62 0.12 235);
+  --color-sky-light: oklch(0.72 0.09 235);
+  --color-sky-dark: oklch(0.42 0.13 235);
+
+  /* Warm accent — amber/gold from the "99" quote marks */
+  --color-amber: oklch(0.78 0.14 75);
+  --color-amber-light: oklch(0.88 0.10 75);
+  --color-amber-muted: oklch(0.82 0.06 75);
+
+  /* Rose accent — from the "99" quote marks */
+  --color-rose: oklch(0.56 0.18 15);
+  --color-rose-light: oklch(0.70 0.12 15);
+
+  /* Cohesive neutral system — warm undertones throughout */
+  --color-cream: oklch(0.98 0.008 85);
+  --color-cream-warm: oklch(0.96 0.015 80);
+  --color-sand: oklch(0.93 0.02 75);
+  --color-sand-warm: oklch(0.90 0.025 72);
 
   /* Typography */
   --font-display: 'Playfair Display', serif;
@@ -60,38 +75,38 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.98 0.01 90);
-  --foreground: oklch(0.25 0.02 60);
+  --background: oklch(0.98 0.008 85);
+  --foreground: oklch(0.22 0.02 55);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.25 0.02 60);
+  --card-foreground: oklch(0.22 0.02 55);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.02 60);
-  --primary: oklch(0.38 0.06 180);
-  --primary-foreground: oklch(0.98 0.01 90);
-  --secondary: oklch(0.94 0.02 80);
-  --secondary-foreground: oklch(0.35 0.03 60);
+  --popover-foreground: oklch(0.22 0.02 55);
+  --primary: oklch(0.52 0.12 235);
+  --primary-foreground: oklch(0.98 0.008 85);
+  --secondary: oklch(0.93 0.02 75);
+  --secondary-foreground: oklch(0.32 0.03 55);
   --muted: oklch(0.95 0.01 80);
-  --muted-foreground: oklch(0.50 0.02 60);
-  --accent: oklch(0.60 0.12 50);
-  --accent-foreground: oklch(0.98 0.01 90);
+  --muted-foreground: oklch(0.48 0.02 55);
+  --accent: oklch(0.78 0.14 75);
+  --accent-foreground: oklch(0.22 0.02 55);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.90 0.02 80);
-  --input: oklch(0.90 0.02 80);
-  --ring: oklch(0.38 0.06 180);
-  --chart-1: oklch(0.38 0.06 180);
-  --chart-2: oklch(0.60 0.12 50);
-  --chart-3: oklch(0.75 0.04 160);
-  --chart-4: oklch(0.45 0.06 180);
-  --chart-5: oklch(0.70 0.10 50);
-  --sidebar: oklch(0.98 0.01 90);
-  --sidebar-foreground: oklch(0.25 0.02 60);
-  --sidebar-primary: oklch(0.38 0.06 180);
-  --sidebar-primary-foreground: oklch(0.98 0.01 90);
-  --sidebar-accent: oklch(0.94 0.02 80);
-  --sidebar-accent-foreground: oklch(0.25 0.02 60);
-  --sidebar-border: oklch(0.90 0.02 80);
-  --sidebar-ring: oklch(0.38 0.06 180);
+  --border: oklch(0.91 0.015 78);
+  --input: oklch(0.91 0.015 78);
+  --ring: oklch(0.52 0.12 235);
+  --chart-1: oklch(0.62 0.12 235);
+  --chart-2: oklch(0.78 0.14 75);
+  --chart-3: oklch(0.56 0.18 15);
+  --chart-4: oklch(0.42 0.13 235);
+  --chart-5: oklch(0.88 0.10 75);
+  --sidebar: oklch(0.98 0.008 85);
+  --sidebar-foreground: oklch(0.22 0.02 55);
+  --sidebar-primary: oklch(0.52 0.12 235);
+  --sidebar-primary-foreground: oklch(0.98 0.008 85);
+  --sidebar-accent: oklch(0.93 0.02 75);
+  --sidebar-accent-foreground: oklch(0.22 0.02 55);
+  --sidebar-border: oklch(0.91 0.015 78);
+  --sidebar-ring: oklch(0.52 0.12 235);
 }
 
 @layer base {
@@ -122,19 +137,19 @@
     scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar */
+  /* Custom scrollbar — matches warm palette */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: oklch(0.94 0.02 80);
+    background: oklch(0.96 0.015 80);
   }
   ::-webkit-scrollbar-thumb {
-    background: oklch(0.38 0.06 180 / 0.3);
-    border-radius: 4px;
+    background: oklch(0.62 0.12 235 / 0.25);
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.38 0.06 180 / 0.5);
+    background: oklch(0.62 0.12 235 / 0.45);
   }
 }
 
@@ -176,5 +191,20 @@
   }
   .font-arabic {
     font-family: 'Tajawal', sans-serif;
+  }
+
+  /*
+   * Section background flow system
+   * Alternating: cream → sand → cream → blue → cream
+   * Creates a natural rhythm without jarring transitions
+   */
+  .section-cream {
+    background-color: oklch(0.98 0.008 85);
+  }
+  .section-sand {
+    background-color: oklch(0.94 0.018 78);
+  }
+  .section-warm {
+    background-color: oklch(0.96 0.015 80);
   }
 }

@@ -1,7 +1,8 @@
 /*
- * Design: Organic Warmth — Testimonials Section
- * Speech-bubble styled cards. Auto-scrolling carousel.
- * Warm ivory background with organic shapes.
+ * Kallemni Clinic — Testimonials Section
+ * Cohesive palette: sky blue + amber/gold
+ * Background: warm cream (#FDFAF5) for consistent flow.
+ * Speech-bubble styled cards. Carousel on mobile.
  */
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
@@ -50,10 +51,10 @@ export default function Testimonials() {
   const prev = () => setCurrent((c) => (c - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section id="testimonials" ref={ref} className="relative py-24 lg:py-32 overflow-hidden" style={{ backgroundColor: "#FFF8F0" }}>
-      {/* Decorative shapes */}
-      <div className="absolute top-20 right-10 w-64 h-64 rounded-full bg-terracotta/5 blur-3xl" />
-      <div className="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-teal/5 blur-3xl" />
+    <section id="testimonials" ref={ref} className="relative py-24 lg:py-32 overflow-hidden" style={{ backgroundColor: "#FDFAF5" }}>
+      {/* Subtle decorative shapes */}
+      <div className="absolute top-20 right-10 w-64 h-64 rounded-full blur-3xl" style={{ backgroundColor: "rgba(232, 184, 75, 0.05)" }} />
+      <div className="absolute bottom-20 left-10 w-80 h-80 rounded-full blur-3xl" style={{ backgroundColor: "rgba(58, 124, 165, 0.04)" }} />
 
       <div className="container relative z-10">
         {/* Section header */}
@@ -64,14 +65,14 @@ export default function Testimonials() {
           custom={0}
           className="text-center mb-16 max-w-2xl mx-auto"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-teal/10 text-teal text-sm font-body font-medium tracking-wide mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full text-sm font-body font-medium tracking-wide mb-4" style={{ backgroundColor: "rgba(232, 184, 75, 0.12)", color: "#D4A63D" }}>
             Testimonials
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-teal-dark leading-tight mb-4">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4" style={{ color: "#2B6E99" }}>
             Stories of{" "}
-            <span className="text-terracotta italic">Transformation</span>
+            <span className="italic" style={{ color: "#E8B84B" }}>Transformation</span>
           </h2>
-          <p className="font-body text-foreground/65 text-base leading-relaxed">
+          <p className="font-body text-foreground/60 text-base leading-relaxed">
             Hear from the families and individuals whose lives have been changed through the power of speech therapy.
           </p>
         </motion.div>
@@ -88,11 +89,11 @@ export default function Testimonials() {
               key={i}
               variants={staggerItem}
               whileHover={{ y: -4, transition: { duration: 0.3 } }}
-              className="relative bg-white rounded-2xl p-7 shadow-sm hover:shadow-lg transition-all duration-500 border border-sand/50"
+              className="relative bg-white rounded-2xl p-7 shadow-sm hover:shadow-lg transition-all duration-500 border border-[#E8D5B8]/30"
             >
               {/* Quote icon */}
               <div className="absolute -top-4 left-6">
-                <div className="w-8 h-8 rounded-full bg-terracotta flex items-center justify-center shadow-md">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center shadow-md" style={{ backgroundColor: "#E8B84B" }}>
                   <Quote size={14} className="text-white" />
                 </div>
               </div>
@@ -100,24 +101,24 @@ export default function Testimonials() {
               {/* Stars */}
               <div className="flex gap-1 mb-4 mt-2">
                 {Array.from({ length: t.rating }).map((_, j) => (
-                  <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="#C4704A" stroke="none">
+                  <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="#E8B84B" stroke="none">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                   </svg>
                 ))}
               </div>
 
               {/* Text */}
-              <p className="font-body text-sm text-foreground/70 leading-relaxed mb-6 italic">
+              <p className="font-body text-sm text-foreground/65 leading-relaxed mb-6 italic">
                 "{t.text}"
               </p>
 
               {/* Author */}
-              <div className="flex items-center gap-3 pt-4 border-t border-sand/50">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal to-teal-light flex items-center justify-center text-white font-body font-bold text-sm">
+              <div className="flex items-center gap-3 pt-4 border-t border-[#E8D5B8]/30">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-body font-bold text-sm" style={{ background: "linear-gradient(135deg, #3A7CA5, #5A9BC7)" }}>
                   {t.name.charAt(0)}
                 </div>
                 <div>
-                  <p className="font-body font-semibold text-sm text-teal-dark">{t.name}</p>
+                  <p className="font-body font-semibold text-sm" style={{ color: "#2B6E99" }}>{t.name}</p>
                   <p className="font-body text-xs text-muted-foreground">{t.role}</p>
                 </div>
               </div>
@@ -131,32 +132,32 @@ export default function Testimonials() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="relative bg-white rounded-2xl p-7 shadow-sm border border-sand/50"
+            className="relative bg-white rounded-2xl p-7 shadow-sm border border-[#E8D5B8]/30"
           >
             <div className="absolute -top-4 left-6">
-              <div className="w-8 h-8 rounded-full bg-terracotta flex items-center justify-center shadow-md">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center shadow-md" style={{ backgroundColor: "#E8B84B" }}>
                 <Quote size={14} className="text-white" />
               </div>
             </div>
 
             <div className="flex gap-1 mb-4 mt-2">
               {Array.from({ length: testimonials[current].rating }).map((_, j) => (
-                <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="#C4704A" stroke="none">
+                <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="#E8B84B" stroke="none">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
               ))}
             </div>
 
-            <p className="font-body text-sm text-foreground/70 leading-relaxed mb-6 italic min-h-[100px]">
+            <p className="font-body text-sm text-foreground/65 leading-relaxed mb-6 italic min-h-[100px]">
               "{testimonials[current].text}"
             </p>
 
-            <div className="flex items-center gap-3 pt-4 border-t border-sand/50">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal to-teal-light flex items-center justify-center text-white font-body font-bold text-sm">
+            <div className="flex items-center gap-3 pt-4 border-t border-[#E8D5B8]/30">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-body font-bold text-sm" style={{ background: "linear-gradient(135deg, #3A7CA5, #5A9BC7)" }}>
                 {testimonials[current].name.charAt(0)}
               </div>
               <div>
-                <p className="font-body font-semibold text-sm text-teal-dark">{testimonials[current].name}</p>
+                <p className="font-body font-semibold text-sm" style={{ color: "#2B6E99" }}>{testimonials[current].name}</p>
                 <p className="font-body text-xs text-muted-foreground">{testimonials[current].role}</p>
               </div>
             </div>
@@ -164,8 +165,8 @@ export default function Testimonials() {
 
           {/* Carousel controls */}
           <div className="flex items-center justify-center gap-4 mt-6">
-            <button onClick={prev} className="w-10 h-10 rounded-full bg-white border border-sand flex items-center justify-center hover:bg-sand transition-colors">
-              <ChevronLeft size={18} className="text-teal-dark" />
+            <button onClick={prev} className="w-10 h-10 rounded-full bg-white border border-[#E8D5B8]/40 flex items-center justify-center hover:bg-[#F5EDE0] transition-colors">
+              <ChevronLeft size={18} style={{ color: "#2B6E99" }} />
             </button>
             <div className="flex gap-2">
               {testimonials.map((_, i) => (
@@ -173,13 +174,14 @@ export default function Testimonials() {
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    i === current ? "bg-teal w-6" : "bg-sand"
+                    i === current ? "w-6" : ""
                   }`}
+                  style={{ backgroundColor: i === current ? "#3A7CA5" : "#E8D5B8" }}
                 />
               ))}
             </div>
-            <button onClick={next} className="w-10 h-10 rounded-full bg-white border border-sand flex items-center justify-center hover:bg-sand transition-colors">
-              <ChevronRight size={18} className="text-teal-dark" />
+            <button onClick={next} className="w-10 h-10 rounded-full bg-white border border-[#E8D5B8]/40 flex items-center justify-center hover:bg-[#F5EDE0] transition-colors">
+              <ChevronRight size={18} style={{ color: "#2B6E99" }} />
             </button>
           </div>
         </div>

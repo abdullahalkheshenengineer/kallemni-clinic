@@ -1,13 +1,11 @@
 /*
- * Design: Organic Warmth — Impact Section
- * Full-width teal background with animated counters.
- * Sound wave pattern overlay. Warm, inviting feel.
+ * Kallemni Clinic — Impact Section
+ * Cohesive palette: deep sky blue background for contrast break
+ * Wave dividers top & bottom for smooth flow.
+ * Animated counters on scroll.
  */
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import SoundWave from "../SoundWave";
-
-const SERVICES_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310419663028315716/DjVbgn7p6ZCXdG7F2JZ6tw/services-bg-fjtGUr2ABkvLt6BfA5muAc.webp";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -40,63 +38,66 @@ function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; s
 }
 
 const stats = [
-  { number: 85, suffix: "+", label: "Families Helped", description: "Children and adults finding their voice" },
-  { number: 2, suffix: "+", label: "Years of Expertise", description: "Dedicated to speech-language pathology" },
-  { number: 4, suffix: "", label: "Therapy Areas", description: "Communication, speech, swallowing, voice" },
-  { number: 100, suffix: "%", label: "Personalized Care", description: "Every plan tailored to your needs" },
+  { number: 85, suffix: "+", label: "Families Helped", labelAr: "عائلة ساعدناها", accent: "#E8B84B" },
+  { number: 2, suffix: "+", label: "Years of Expertise", labelAr: "سنوات خبرة", accent: "white" },
+  { number: 2, suffix: "", label: "Clinic Locations", labelAr: "فرعين", accent: "#E8B84B" },
+  { number: 100, suffix: "%", label: "Personalized Care", labelAr: "رعاية شخصيّة", accent: "white" },
 ];
 
 export default function Impact() {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView2 = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} className="relative py-24 lg:py-28 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-15"
-          style={{ backgroundImage: `url(${SERVICES_BG})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1B4D4A] via-[#1B4D4A] to-[#2A6B68]" />
+    <section ref={ref} className="relative py-24 lg:py-28 overflow-hidden" style={{ backgroundColor: "#2B6E99" }}>
+      {/* Top wave — smooth transition from warm section above */}
+      <div className="absolute top-0 left-0 right-0 -translate-y-[1px]">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-16 lg:h-20">
+          <path d="M0,80 C240,20 480,60 720,30 C960,0 1200,50 1440,20 L1440,0 L0,0 Z" fill="#FDFAF5" />
+        </svg>
       </div>
 
-      {/* Sound wave overlay */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <SoundWave color="#FFF8F0" opacity={0.08} />
+      {/* Bottom wave — smooth transition to warm section below */}
+      <div className="absolute bottom-0 left-0 right-0 translate-y-[1px]">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-16 lg:h-20" style={{ transform: "scaleY(-1)" }}>
+          <path d="M0,80 C360,20 720,60 1080,20 C1260,0 1380,40 1440,30 L1440,0 L0,0 Z" fill="#FDFAF5" />
+        </svg>
       </div>
+
+      {/* Subtle decorative glows */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 rounded-full blur-3xl" style={{ backgroundColor: "rgba(232, 184, 75, 0.08)" }} />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-60 h-60 rounded-full blur-3xl" style={{ backgroundColor: "rgba(255, 255, 255, 0.05)" }} />
 
       <div className="container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView2 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
           className="text-center mb-14"
         >
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight mb-3">
-            Making a <span className="text-terracotta-light italic">Real Difference</span>
+            Making a Real{" "}
+            <span className="italic" style={{ color: "#E8B84B" }}>Difference</span>
           </h2>
           <p className="font-body text-white/60 text-base max-w-lg mx-auto">
             Every number represents a family whose life has been transformed through the power of communication.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {stats.map((stat, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2 + i * 0.1, duration: 0.6 }}
-              className="text-center group"
+              animate={isInView2 ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.2 + i * 0.12, duration: 0.6 }}
+              className="text-center"
             >
-              <div className="relative inline-block mb-3">
-                <span className="font-display text-5xl md:text-6xl font-bold text-white group-hover:text-terracotta-light transition-colors duration-300">
-                  <AnimatedCounter end={stat.number} suffix={stat.suffix} />
-                </span>
-              </div>
-              <p className="font-body font-semibold text-white/90 text-sm mb-1">{stat.label}</p>
-              <p className="font-body text-white/50 text-xs leading-relaxed">{stat.description}</p>
+              <p className="font-display text-4xl md:text-5xl font-bold mb-2" style={{ color: stat.accent }}>
+                <AnimatedCounter end={stat.number} suffix={stat.suffix} />
+              </p>
+              <p className="font-body text-sm text-white/80 mb-1">{stat.label}</p>
+              <p className="font-arabic text-xs text-white/40" dir="rtl">{stat.labelAr}</p>
             </motion.div>
           ))}
         </div>
