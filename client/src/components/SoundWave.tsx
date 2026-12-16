@@ -6,7 +6,7 @@ interface SoundWaveProps {
   opacity?: number;
 }
 
-export default function SoundWave({ className = "", color = "#1B4D4A", opacity = 0.08 }: SoundWaveProps) {
+export default function SoundWave({ className = "", color = "#2B6E99", opacity = 0.08 }: SoundWaveProps) {
   return (
     <svg
       className={className}

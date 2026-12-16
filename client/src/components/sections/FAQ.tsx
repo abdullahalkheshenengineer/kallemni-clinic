@@ -1,7 +1,8 @@
 /*
- * Design: Organic Warmth — FAQ Section
+ * Kallemni Clinic — FAQ Section
+ * Cohesive palette: sky blue + amber/gold
+ * Background: warm cream (#FDFAF5) for consistent flow.
  * Animated accordion with smooth expand/collapse.
- * Two-column layout on desktop.
  */
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
@@ -41,20 +42,21 @@ function FAQItem({ faq, index, isOpen, toggle }: { faq: typeof faqs[0]; index: n
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 + index * 0.08, duration: 0.5 }}
-      className={`border border-sand/60 rounded-xl overflow-hidden transition-all duration-300 ${
-        isOpen ? "bg-white shadow-md shadow-teal/5" : "bg-white/50 hover:bg-white"
+      className={`border rounded-xl overflow-hidden transition-all duration-300 ${
+        isOpen ? "bg-white shadow-md" : "bg-white/60 hover:bg-white"
       }`}
+      style={{ borderColor: isOpen ? "rgba(58, 124, 165, 0.2)" : "rgba(232, 213, 184, 0.4)" }}
     >
       <button
         onClick={toggle}
         className="w-full flex items-center justify-between p-5 text-left gap-4"
       >
-        <span className="font-body font-semibold text-sm md:text-base text-teal-dark leading-snug">
+        <span className="font-body font-semibold text-sm md:text-base leading-snug" style={{ color: "#2B6E99" }}>
           {faq.question}
         </span>
-        <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-          isOpen ? "bg-teal text-white rotate-0" : "bg-sand text-teal-dark"
-        }`}>
+        <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300"
+          style={{ backgroundColor: isOpen ? "#3A7CA5" : "rgba(232, 184, 75, 0.15)", color: isOpen ? "white" : "#2B6E99" }}
+        >
           {isOpen ? <Minus size={16} /> : <Plus size={16} />}
         </div>
       </button>
@@ -69,8 +71,8 @@ function FAQItem({ faq, index, isOpen, toggle }: { faq: typeof faqs[0]; index: n
             className="overflow-hidden"
           >
             <div className="px-5 pb-5 pt-0">
-              <div className="w-12 h-0.5 bg-gradient-to-r from-teal to-terracotta rounded-full mb-3" />
-              <p className="font-body text-sm text-foreground/65 leading-relaxed">
+              <div className="w-12 h-0.5 rounded-full mb-3" style={{ background: "linear-gradient(to right, #3A7CA5, #E8B84B)" }} />
+              <p className="font-body text-sm text-foreground/60 leading-relaxed">
                 {faq.answer}
               </p>
             </div>
@@ -87,11 +89,11 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" ref={ref} className="relative py-24 lg:py-32 overflow-hidden" style={{ backgroundColor: "#F5E6D3" }}>
-      {/* Top wave */}
+    <section id="faq" ref={ref} className="relative py-24 lg:py-32 overflow-hidden" style={{ backgroundColor: "#FDFAF5" }}>
+      {/* Smooth wave from sand above */}
       <div className="absolute top-0 left-0 right-0 -translate-y-[1px]">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-12 lg:h-16">
-          <path d="M0,60 C480,10 960,50 1440,20 L1440,0 L0,0 Z" fill="#FFF8F0" />
+          <path d="M0,60 C480,10 960,50 1440,20 L1440,0 L0,0 Z" fill="#F5EDE0" />
         </svg>
       </div>
 
@@ -105,25 +107,24 @@ export default function FAQ() {
             custom={0}
             className="lg:col-span-2"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-teal/10 text-teal text-sm font-body font-medium tracking-wide mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full text-sm font-body font-medium tracking-wide mb-4" style={{ backgroundColor: "rgba(232, 184, 75, 0.12)", color: "#D4A63D" }}>
               FAQ
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-teal-dark leading-tight mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold leading-tight mb-4" style={{ color: "#2B6E99" }}>
               Common{" "}
-              <span className="text-terracotta italic">Questions</span>
+              <span className="italic" style={{ color: "#E8B84B" }}>Questions</span>
             </h2>
-            <p className="font-body text-foreground/65 text-base leading-relaxed mb-6">
+            <p className="font-body text-foreground/60 text-base leading-relaxed mb-6">
               We understand you may have questions about speech therapy. Here are answers to the most frequently asked ones. Don't see your question? Reach out to us directly.
             </p>
             <motion.a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
+              href="https://wa.me/96178936862"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-teal text-white font-body font-medium rounded-full text-sm hover:bg-teal-dark transition-colors duration-300 shadow-md shadow-teal/20"
+              className="inline-flex items-center gap-2 px-6 py-3 text-white font-body font-medium rounded-full text-sm transition-colors duration-300 shadow-md"
+              style={{ backgroundColor: "#3A7CA5", boxShadow: "0 4px 14px rgba(58, 124, 165, 0.2)" }}
             >
               Ask a Question
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

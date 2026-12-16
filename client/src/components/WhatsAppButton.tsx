@@ -1,21 +1,19 @@
 /*
- * Design: Organic Warmth — Floating WhatsApp Button
+ * Kallemni Clinic — Floating WhatsApp Button
  * Fixed bottom-right. Pulse animation. Tooltip on hover.
  * Links to WhatsApp with pre-filled message.
  */
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 
-// WhatsApp number - replace with actual clinic number
-const WHATSAPP_NUMBER = "961XXXXXXXX";
-const WHATSAPP_MESSAGE = encodeURIComponent("Hello! I'd like to book a consultation at Kallemni Clinic.");
+const WHATSAPP_NUMBER = "96178936862";
+const WHATSAPP_MESSAGE = encodeURIComponent("مرحبًا! أودّ حجز استشارة في عيادة كلّمني.\nHello! I'd like to book a consultation at Kallemni Clinic.");
 
 export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Show after a short delay for a nice entrance
     const timer = setTimeout(() => setVisible(true), 2000);
     return () => clearTimeout(timer);
   }, []);
@@ -43,8 +41,8 @@ export default function WhatsAppButton() {
                 className="absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap"
               >
                 <div className="bg-white rounded-xl px-4 py-2.5 shadow-lg border border-sand/50">
-                  <p className="font-body text-sm font-medium text-teal-dark">Chat with us on WhatsApp</p>
-                  <p className="font-body text-xs text-muted-foreground">Book a consultation now</p>
+                  <p className="font-body text-sm font-medium text-sky-dark">Chat with us on WhatsApp</p>
+                  <p className="font-body text-xs text-muted-foreground">تواصل معنا عبر واتساب</p>
                 </div>
               </motion.div>
             )}
